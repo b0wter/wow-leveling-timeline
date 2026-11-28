@@ -113,7 +113,9 @@ nav a[aria-current] { color: var(--fg); text-decoration: none; }
   display: grid;
   width: max-content;
   grid-template-columns: repeat(60, var(--u));   /* levels 0–60 */
-  grid-template-rows: repeat(19, 1.75rem);  /* every lane one line tall; row 10 is the axis */
+  /* app.js sets --zl/--dl (zone and dungeon lane counts); every lane is one line tall */
+  --axis: calc(var(--zl, 9) + 1);
+  grid-template-rows: repeat(var(--zl, 9), 1.75rem) 1.75rem repeat(var(--dl, 9), 1.75rem);
   grid-auto-columns: 0;
   row-gap: 6px;  /* wider than the gap between bars in a lane, so lanes don't blur together */
   padding: 1.5rem 10rem 1.5rem 1rem;  /* top/bottom: repeated level numbers; right: labels of short bars at 60 */
@@ -128,9 +130,9 @@ nav a[aria-current] { color: var(--fg); text-decoration: none; }
 }
 .timeline .tick::before { top: -1.3rem; }
 .timeline .tick::after { bottom: -1.3rem; }
-.timeline .axis { grid-column: 1 / -1; grid-row: 10; border-block: 1px solid var(--muted); }
+.timeline .axis { grid-column: 1 / -1; grid-row: var(--axis); border-block: 1px solid var(--muted); }
 .timeline .lvl {
-  grid-column: calc(var(--l) + 1); grid-row: 10; align-self: center;
+  grid-column: calc(var(--l) + 1); grid-row: var(--axis); align-self: center;
   justify-self: start; transform: translateX(-50%);
   padding: 0 4px; background: var(--bg); color: var(--fg); font-weight: 600; z-index: 1;
 }
