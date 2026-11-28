@@ -30,6 +30,12 @@ jobs:
           mkdir _site
           cp index.html style.css app.js data.js manifest.webmanifest sw.js _site/
           cp -r icons _site/
+      - name: Stamp version
+        # fails the run if the placeholder is missing, so the footer never silently shows "dev"
+        run: |
+          grep -q '<span id="version">dev</span>' _site/index.html
+          sed -i "s|<span id=\"version\">dev</span>|<span id=\"version\">${GITHUB_REF_NAME}</span>|" _site/index.html
+          grep -q "<span id=\"version\">${GITHUB_REF_NAME}</span>" _site/index.html
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
       - id: deployment
