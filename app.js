@@ -123,8 +123,13 @@ if (typeof document !== "undefined") {
   levelLine.className = "you";
   const levelTag = document.createElement("div");
   levelTag.className = "you-tag";
-  for (const el of [levelLine, levelTag]) { el.setAttribute("aria-hidden", "true"); el.hidden = true; }
-  timeline.append(levelLine, levelTag);
+  for (const el of [levelLine, levelTag]) el.setAttribute("aria-hidden", "true");
+  levelLine.hidden = true;
+  // the level axis doubles as a slider: a transparent range input over the axis row, the tag is its visible handle
+  const levelSlider = document.createElement("input");
+  Object.assign(levelSlider, { type: "range", min: 0, max: MAX_LEVEL, step: 1, value: 0, className: "level-slider" });
+  levelSlider.setAttribute("aria-label", "My level (0 = not set)");
+  timeline.append(levelLine, levelSlider, levelTag);
 
   const bars = [...timeline.querySelectorAll(".bar[data-id]")];
   const known = new Set(bars.map((b) => b.dataset.id));
@@ -132,9 +137,8 @@ if (typeof document !== "undefined") {
   const dialog = $("mark-dialog");
   const status = $("status");
   const charSelect = $("char");
-  const levelInput = $("level");
   const factionButtons = { Horde: $("hide-horde"), Alliance: $("hide-alliance") };
-  const editControls = [charSelect, $("char-new"), $("char-rename"), $("char-delete"), levelInput,
+  const editControls = [charSelect, $("char-new"), $("char-rename"), $("char-delete"), levelSlider,
     factionButtons.Horde, factionButtons.Alliance, $("reset")];
 
   const emptyChar = (name) => ({ name, marks: new Map(), level: null });
@@ -164,9 +168,12 @@ if (typeof document !== "undefined") {
       bar.toggleAttribute("data-old", !!level && Number(bar.dataset.max) < level);
       bar.setAttribute("aria-disabled", String(!!shared));
     }
-    for (const el of [levelLine, levelTag]) { el.hidden = !level; el.style.setProperty("--l", level || 0); }
-    levelTag.textContent = level ? `Lv ${level}` : "";
-    levelInput.value = level ?? "";
+    levelLine.hidden = !level;
+    for (const el of [levelLine, levelTag]) el.style.setProperty("--l", level || 0);
+    levelTag.textContent = level ? `Lv ${level}` : "Lv –";
+    levelTag.classList.toggle("unset", !level);
+    levelSlider.value = level || 0;
+    levelSlider.setAttribute("aria-valuetext", level ? `Level ${level}` : "No level set");
     charSelect.replaceChildren(...store.chars.map((c, i) => new Option(c.name, i, false, i === store.current)));
     for (const [faction, btn] of Object.entries(factionButtons)) btn.setAttribute("aria-pressed", String(allHidden(faction)));
     for (const el of editControls) el.disabled = !!shared;
@@ -248,13 +255,9 @@ if (typeof document !== "undefined") {
   });
 
   // my level
-  levelInput.addEventListener("change", () => {
-    const level = parseLevel(levelInput.value.trim() || null);
-    if (levelInput.value.trim() && !level) { say(`Enter a level from 1 to ${MAX_LEVEL}.`); render(); return; }
-    me().level = level;
-    commit();
-    scrollToLevel(true);
-  });
+  // live while dragging, saved once on release; no auto-scroll here, it would fight the drag
+  levelSlider.addEventListener("input", () => { me().level = parseLevel(levelSlider.value); render(); });
+  levelSlider.addEventListener("change", save);
 
   // Toggle: blacklist every zone and dungeon of a faction, or, if all already are, un-blacklist them.
   // Blacklisting replaces other marks on those bars.
