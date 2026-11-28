@@ -157,9 +157,10 @@ nav a[aria-current] { color: var(--fg); text-decoration: none; }
 .timeline .bar:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
 .bar[data-mark="hide"] { opacity: .25; }
 /* marks replace the faction colours: faint fill plus a solid border in the mark's colour */
-:root { --done: #183424; --done-edge: #22c55e; --want: #3a3415; --want-edge: #facc15; }
+:root { --done: #183424; --done-edge: #22c55e; --want: #3a3415; --want-edge: #facc15; --start: #2e1f45; --start-edge: #a855f7; }
 .bar[data-mark="done"] { background: var(--done); border-color: var(--done-edge); }
 .bar[data-mark="want"] { background: var(--want); border-color: var(--want-edge); }
+.bar[data-mark="start"] { background: var(--start); border-color: var(--start-edge); }
 .legend.marks li[data-mark="hide"] { opacity: .5; }
 
 button {

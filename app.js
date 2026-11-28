@@ -1,6 +1,7 @@
 // Draws the timeline from data.js and handles marks (completed / want to go / blacklisted),
 // saved in localStorage and shareable via the URL hash.
-const MARKS = ["done", "want", "hide"];
+// new marks go at the end; the names appear in saved state and share links, so never rename one
+const MARKS = ["done", "want", "hide", "start"];
 const STORAGE_KEY = "wow-charts-marks-v1";
 const SHORT = 3;     // bars narrower than this many levels put their label after the bar
 const LABEL_ROOM = 8; // levels kept free after a short bar so its label doesn't run into the next bar

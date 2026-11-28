@@ -3,9 +3,9 @@ const assert = require("node:assert");
 const { encode, decode } = require("./app.js");
 const known = new Set(Array.from({ length: 76 }, (_, i) => String(i + 1)));
 
-const state = new Map([["3", "done"], ["12", "want"], ["7", "done"], ["76", "hide"]]);
+const state = new Map([["3", "done"], ["12", "want"], ["7", "done"], ["76", "hide"], ["20", "start"]]);
 const text = encode(state);
-assert.strictEqual(text, "done=3,7&want=12&hide=76");
+assert.strictEqual(text, "done=3,7&want=12&hide=76&start=20");
 assert.deepStrictEqual(decode(text, known), state);
 assert.strictEqual(encode(new Map()), "");
 assert.strictEqual(decode("", known).size, 0);
