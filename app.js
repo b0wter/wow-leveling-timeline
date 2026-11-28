@@ -83,7 +83,8 @@ if (typeof document !== "undefined") {
 
   function makeBar(it, row) {
     const bar = document.createElement("div");
-    bar.className = "bar" + FACTION_CLASS[it.faction] + (it.max - it.min < SHORT ? " short" : "");
+    const CONTINENT_CLASS = { "Eastern Kingdoms": " ek", Kalimdor: " kal" };
+    bar.className = "bar" + FACTION_CLASS[it.faction] + (CONTINENT_CLASS[it.continent] || "") + (it.max - it.min < SHORT ? " short" : "");
     bar.dataset.id = it.id;
     bar.dataset.faction = it.faction;
     bar.dataset.max = it.max;

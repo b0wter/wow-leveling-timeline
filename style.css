@@ -71,6 +71,11 @@ nav a[aria-current] { color: var(--fg); text-decoration: none; }
 }
 .bar.h { background: var(--horde); border-color: var(--horde-edge); }
 .bar.c { background: var(--neutral); border-color: var(--neutral-edge); }
+/* Contested bars get a muted continent tint (blue Eastern Kingdoms, orange Kalimdor, as on the loading screens);
+   their grey border keeps them apart from Alliance/Horde. Must stay above the mark rules so marks win. */
+:root { --ek: #25303f; --kal: #3f2f22; }
+.c.ek { background: var(--ek); }   /* two classes, same weight as .bar[data-mark]: earlier in the file, so marks win */
+.c.kal { background: var(--kal); }
 /* range on the same line as the name; #b5b5b5 keeps ≥4.5:1 contrast on every bar fill */
 .bar small { display: inline; margin-inline-start: .35em; font-size: .9em; color: #b5b5b5; white-space: nowrap; }
 .bar.short { white-space: nowrap; }  /* too short to hold its name, so the label runs past the end */
