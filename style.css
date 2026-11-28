@@ -146,7 +146,7 @@ nav a[aria-current] { color: var(--fg); text-decoration: none; }
 /* short bars: label starts just past the bar's end instead of crossing its border (bar width = levels × --u) */
 .timeline .bar.short { text-indent: calc((var(--e) - var(--s)) * var(--u)); }
 /* label sticks to the scroller's left edge while its bar is on screen */
-.timeline .bar > span { display: inline-flex; max-width: 100%; position: sticky; left: 6px; text-indent: 0; white-space: nowrap; }
+.timeline .bar > span { display: inline-flex; align-items: baseline; max-width: 100%; position: sticky; left: 6px; text-indent: 0; white-space: nowrap; }
 /* single line: the name is cut with "…" when the bar is too narrow, the level range never is */
 .timeline .bar .n { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .timeline .bar small { flex-shrink: 0; }
