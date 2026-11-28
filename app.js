@@ -96,8 +96,15 @@ if (typeof document !== "undefined") {
     range.textContent = `${it.min}–${it.max}`;
     const sr = document.createElement("span");
     sr.className = "sr";
-    sr.textContent = `, ${it.faction}`;
+    sr.textContent = `, ${it.faction}` + (it.continent ? `, ${it.continent}` : "");
     range.append(sr);
+    if (it.continent) {
+      const ct = document.createElement("span");
+      ct.className = "ct";
+      ct.setAttribute("aria-hidden", "true");
+      ct.textContent = it.continent === "Kalimdor" ? "K" : "E";
+      label.append(ct);
+    }
     label.append(name, range);
     bar.append(label);
     return bar;

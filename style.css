@@ -161,6 +161,14 @@ nav a[aria-current] { color: var(--fg); text-decoration: none; }
 .bar[data-mark="done"] { background: var(--done); border-color: var(--done-edge); }
 .bar[data-mark="want"] { background: var(--want); border-color: var(--want-edge); }
 .bar[data-mark="start"] { background: var(--start); border-color: var(--start-edge); }
+/* continent badge: a circled E or K before the name */
+.ct {
+  display: inline-grid; place-items: center; flex-shrink: 0; width: 1.15em; height: 1.15em; margin-right: .35em;
+  border: 1px solid currentColor; border-radius: 50%; font-size: .75em; font-weight: 600; line-height: 1;
+  color: #b5b5b5; align-self: center;
+}
+.legend.continents li::before { content: none; }
+.legend.continents .ct { margin-right: 6px; }
 .legend.marks li[data-mark="hide"] { opacity: .5; }
 
 button {
