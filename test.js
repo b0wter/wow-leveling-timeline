@@ -55,4 +55,14 @@ for (const items of [ZONES, DUNGEONS]) {
     assert.ok(endA <= b.min || b.max <= a.min, `${a.name} overlaps ${b.name}`);
   }
 }
+// continent, location and Wowhead links: only Forever pages (Wowhead's Classic/retail pages differ)
+const WH = "https://www.wowhead.com/forever/";
+for (const x of all) {
+  assert.ok([null, "Eastern Kingdoms", "Kalimdor"].includes(x.continent), `bad continent for ${x.name}`);
+  assert.ok(x.location === null || (typeof x.location === "string" && x.location), `bad location for ${x.name}`);
+}
+for (const x of DUNGEONS) {
+  const urls = x.wowhead === null ? [] : typeof x.wowhead === "string" ? [x.wowhead] : x.wowhead.map(([label, url]) => (assert.ok(label), url));
+  for (const u of urls) assert.ok(u.startsWith(WH), `non-Forever Wowhead link for ${x.name}: ${u}`);
+}
 console.log("ok");

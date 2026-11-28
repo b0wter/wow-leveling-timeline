@@ -224,3 +224,8 @@ footer a { color: var(--muted); }
 .timeline .level-slider::-moz-range-thumb { width: var(--thumb); height: 100%; background: transparent; border: 0; cursor: grab; }
 .timeline .level-slider:focus-visible { outline: none; }
 .timeline .level-slider:focus-visible ~ .you-tag { outline: 2px solid var(--fg); outline-offset: 2px; }
+
+/* zone / dungeon info in the mark menu */
+dialog .info { display: flex; flex-direction: column; gap: 6px; margin: -4px 0 8px; color: var(--muted); }
+dialog .info:empty { display: none; }
+dialog .info a { color: #60a5fa; }

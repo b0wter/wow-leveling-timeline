@@ -209,17 +209,38 @@ if (typeof document !== "undefined") {
   }
 
   // marking a bar
+  // Wowhead links only ever point into its /forever/ section: Classic and retail pages for the same instance differ.
+  const itemById = new Map([...ZONES, ...DUNGEONS].map((it) => [String(it.id), it]));
+  function wowheadLinks(it) {
+    if (typeof it.wowhead === "string") return [["Bosses & loot on Wowhead", it.wowhead]];
+    if (Array.isArray(it.wowhead)) return it.wowhead.map(([label, url]) => [`Bosses & loot on Wowhead: ${label}`, url]);
+    return [["Search on Wowhead", `https://www.wowhead.com/forever/search?q=${encodeURIComponent(it.name)}`]];
+  }
+  function fillInfo(it) {
+    const info = $("mark-info");
+    info.replaceChildren();
+    const where = [it.continent, it.location].filter(Boolean).join(" · ");
+    if (where) info.append(Object.assign(document.createElement("span"), { textContent: where }));
+    for (const [text, href] of wowheadLinks(it)) {
+      info.append(Object.assign(document.createElement("a"), { textContent: text, href, target: "_blank", rel: "noopener" }));
+    }
+  }
+
   let editing = null;
   function openMenu(bar) {
-    if (shared) { say("This is a shared view. Choose “Save as new character” to edit it."); return; }
     editing = bar.dataset.id;
-    dialog.querySelector("h2").textContent = bar.querySelector(".n").textContent;
-    for (const b of dialog.querySelectorAll("button[value]")) b.setAttribute("aria-pressed", String((me().marks.get(editing) || "none") === b.value));
+    const it = itemById.get(editing);
+    dialog.querySelector("h2").textContent = it.name;
+    fillInfo(it);
+    for (const b of dialog.querySelectorAll("button[value]")) {
+      b.setAttribute("aria-pressed", String((view().marks.get(editing) || "none") === b.value));
+      if (b.value !== "cancel") b.disabled = !!shared;  // shared view: info and links only
+    }
     dialog.showModal();
   }
   dialog.addEventListener("close", () => {
     const v = dialog.returnValue;
-    if (editing && (MARKS.includes(v) || v === "none")) {
+    if (!shared && editing && (MARKS.includes(v) || v === "none")) {
       if (v === "none") me().marks.delete(editing); else me().marks.set(editing, v);
       commit();
     }
