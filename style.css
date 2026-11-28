@@ -1,0 +1,151 @@
+:root {
+  --bg: #1b1b1b;
+  --fg: #e8e8e8;
+  --muted: #9a9a9a;
+  --grid: #3a3a3a;
+  --bar: #24364f;
+  --bar-edge: #3b82f6;
+  --horde: #4a1f22;
+  --horde-edge: #ef4444;
+  --neutral: #333;
+  --neutral-edge: #8a8a8a;
+}
+* { box-sizing: border-box; }
+/* stop mobile browsers from enlarging text in some boxes but not others */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  padding: 16px;
+  background: var(--bg);
+  color: var(--fg);
+  font: 12px/1.15 system-ui, sans-serif;
+}
+h1 { font-size: 1.4rem; margin: 0 0 1rem; }
+nav { margin: 0 0 1rem; }
+nav a { color: var(--bar-edge); margin-right: 1rem; }
+nav a[aria-current] { color: var(--fg); text-decoration: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.legend { display: flex; gap: 1rem; margin: 0 0 1rem; padding: 0; list-style: none; }
+.legend li::before {
+  content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 6px;
+  vertical-align: -2px; border: 2px solid var(--edge); background: var(--fill); border-radius: 3px;
+}
+
+/* Each page sets --min (first level on the axis), --span (levels shown) and --lanes on .chart. */
+.chart {
+  --min: 10; --span: 50; --lanes: 9; --u: 34px;
+  display: grid;
+  grid-template-columns: 2rem repeat(var(--lanes), minmax(30px, 1fr));
+  grid-template-rows: repeat(var(--span), var(--u));
+  grid-auto-rows: 0;      /* the last tick sits on a zero-height track */
+  column-gap: 3px;
+  padding-bottom: 9rem;   /* room for labels of short bars that overflow */
+  overflow-x: auto;       /* charts with many lanes scroll sideways on phones */
+}
+.tick {
+  grid-column: 1 / -1;
+  grid-row: calc(var(--l) - var(--min) + 1);
+  border-top: 1px solid var(--grid);
+}
+.tick span {
+  display: inline-block;
+  position: sticky;
+  left: 0;
+  z-index: 1;  /* keep level labels above bars while scrolling */
+  transform: translateY(-50%);
+  background: var(--bg);
+  color: var(--muted);
+  padding-right: 4px;
+}
+.bar {
+  grid-column: calc(var(--c) + 1);
+  grid-row: calc(var(--s) - var(--min) + 1) / calc(var(--e) - var(--min) + 1);
+  margin: 2px 0;
+  padding: 6px 3px;
+  border: 2px solid var(--bar-edge);
+  border-radius: 6px;
+  background: var(--bar);
+  writing-mode: vertical-rl;
+  position: relative;
+}
+.bar.h { background: var(--horde); border-color: var(--horde-edge); }
+.bar.c { background: var(--neutral); border-color: var(--neutral-edge); }
+/* range on the same line as the name; #b5b5b5 keeps ≥4.5:1 contrast on every bar fill */
+.bar small { display: inline; margin-inline-start: .35em; font-size: .9em; color: #b5b5b5; white-space: nowrap; }
+.bar.short { white-space: nowrap; }  /* too short to hold its name, so the label runs past the end */
+
+.nolevel { max-width: 60rem; color: var(--muted); }
+
+/* Wide screens: levels run left to right, lanes stack. */
+@media (min-width: 900px) {
+  body { padding: 24px; font-size: 13px; }
+  .chart {
+    grid-template-columns: repeat(var(--span), 1fr);
+    grid-template-rows: 1.5rem repeat(var(--lanes), 3.25rem);
+    grid-auto-rows: auto;
+    grid-auto-columns: 0;
+    column-gap: 0;
+    row-gap: 3px;
+    padding: 0 10rem 0 0;
+    overflow-x: visible;
+  }
+  .tick {
+    grid-column: calc(var(--l) - var(--min) + 1);
+    grid-row: 1 / -1;
+    border-top: 0;
+    border-left: 1px solid var(--grid);
+  }
+  .tick span { position: static; transform: translateX(-50%); padding: 0 4px; }
+  .bar {
+    grid-row: calc(var(--c) + 1);
+    grid-column: calc(var(--s) - var(--min) + 1) / calc(var(--e) - var(--min) + 1);
+    margin: 0 2px;
+    padding: 4px 6px;
+    writing-mode: horizontal-tb;
+  }
+}
+
+/* timeline.html: always horizontal, zones above the level axis, dungeons below. Scrolls sideways. */
+.scroller { overflow-x: auto; }
+.timeline {
+  --u: 28px;
+  display: grid;
+  width: max-content;
+  grid-template-columns: repeat(60, var(--u));   /* levels 0–60 */
+  grid-template-rows: repeat(19, 1.75rem);  /* every lane one line tall; row 10 is the axis */
+  grid-auto-columns: 0;
+  row-gap: 6px;  /* wider than the gap between bars in a lane, so lanes don't blur together */
+  padding: 1.5rem 10rem 1.5rem 1rem;  /* top/bottom: repeated level numbers; right: labels of short bars at 60 */
+}
+.timeline .tick {
+  grid-column: calc(var(--l) + 1); grid-row: 1 / -1; border-top: 0; border-left: 1px solid var(--grid);
+  position: relative; counter-reset: l var(--l);
+}
+/* level numbers repeated above and below, so they're visible when the middle axis is off-screen */
+.timeline .tick::before, .timeline .tick::after {
+  content: counter(l); position: absolute; left: 0; transform: translateX(-50%); color: var(--muted);
+}
+.timeline .tick::before { top: -1.3rem; }
+.timeline .tick::after { bottom: -1.3rem; }
+.timeline .axis { grid-column: 1 / -1; grid-row: 10; border-block: 1px solid var(--muted); }
+.timeline .lvl {
+  grid-column: calc(var(--l) + 1); grid-row: 10; align-self: center;
+  justify-self: start; transform: translateX(-50%);
+  padding: 0 4px; background: var(--bg); color: var(--fg); font-weight: 600; z-index: 1;
+}
+.timeline .bar {
+  grid-row: var(--r);
+  grid-column: calc(var(--s) + 1) / calc(var(--e) + 1);
+  margin: 0 3px;
+  padding: 4px 6px;
+  writing-mode: horizontal-tb;
+}
+/* short bars: label starts just past the bar's end instead of crossing its border (bar width = levels × --u) */
+.timeline .bar.short { text-indent: calc((var(--e) - var(--s)) * var(--u)); }
+/* label sticks to the scroller's left edge while its bar is on screen */
+.timeline .bar > span { display: inline-flex; max-width: 100%; position: sticky; left: 6px; text-indent: 0; white-space: nowrap; }
+/* single line: the name is cut with "…" when the bar is too narrow, the level range never is */
+.timeline .bar .n { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.timeline .bar small { flex-shrink: 0; }
+.timeline .bar.short > span { max-width: none; }  /* short-bar labels sit outside the bar, so don't squeeze them to its width */

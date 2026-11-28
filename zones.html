@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zone Levels</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav><a href="index.html">Timeline</a><a href="dungeons.html">Dungeons</a><a href="zones.html" aria-current="page">Zones</a></nav>
+  <h1>Zone levels</h1>
+  <ul class="legend">
+    <li style="--fill:var(--bar);--edge:var(--bar-edge)">Alliance</li>
+    <li style="--fill:var(--horde);--edge:var(--horde-edge)">Horde</li>
+    <li style="--fill:var(--neutral);--edge:var(--neutral-edge)">Contested</li>
+  </ul>
+  <!-- --c = lane, --s/--e = start/end level. Bars are listed by start level so screen readers read them in order. -->
+  <div class="chart" style="--min:0;--span:60;--lanes:9;--u:28px">
+    <div class="tick" style="--l:0"><span>0</span></div>
+    <div class="tick" style="--l:5"><span>5</span></div>
+    <div class="tick" style="--l:10"><span>10</span></div>
+    <div class="tick" style="--l:15"><span>15</span></div>
+    <div class="tick" style="--l:20"><span>20</span></div>
+    <div class="tick" style="--l:25"><span>25</span></div>
+    <div class="tick" style="--l:30"><span>30</span></div>
+    <div class="tick" style="--l:35"><span>35</span></div>
+    <div class="tick" style="--l:40"><span>40</span></div>
+    <div class="tick" style="--l:45"><span>45</span></div>
+    <div class="tick" style="--l:50"><span>50</span></div>
+    <div class="tick" style="--l:55"><span>55</span></div>
+    <div class="tick" style="--l:60"><span>60</span></div>
+
+    <div class="bar" style="--c:1;--s:1;--e:12">Dun Morogh <small>1–12<span class="sr">, Alliance</span></small></div>
+    <div class="bar c" style="--c:2;--s:1;--e:12">Zephras Isle <small>1–12<span class="sr">, Contested</span></small></div>
+    <div class="bar h" style="--c:3;--s:1;--e:12">Tirisfal Glades <small>1–12<span class="sr">, Horde</span></small></div>
+    <div class="bar" style="--c:4;--s:1;--e:11">Teldrassil <small>1–11<span class="sr">, Alliance</span></small></div>
+    <div class="bar" style="--c:5;--s:1;--e:10">Elwynn Forest <small>1–10<span class="sr">, Alliance</span></small></div>
+    <div class="bar h" style="--c:6;--s:1;--e:10">Durotar <small>1–10<span class="sr">, Horde</span></small></div>
+    <div class="bar h" style="--c:7;--s:1;--e:10">Mulgore <small>1–10<span class="sr">, Horde</span></small></div>
+    <div class="bar" style="--c:8;--s:9;--e:18">Westfall <small>9–18<span class="sr">, Alliance</span></small></div>
+    <div class="bar h" style="--c:5;--s:10;--e:25">The Barrens <small>10–25<span class="sr">, Horde</span></small></div>
+    <div class="bar h" style="--c:6;--s:10;--e:20">Silverpine Forest <small>10–20<span class="sr">, Horde</span></small></div>
+    <div class="bar" style="--c:7;--s:10;--e:18">Loch Modan <small>10–18<span class="sr">, Alliance</span></small></div>
+    <div class="bar" style="--c:4;--s:11;--e:19">Darkshore <small>11–19<span class="sr">, Alliance</span></small></div>
+    <div class="bar" style="--c:1;--s:15;--e:25">Redridge Mountains <small>15–25<span class="sr">, Alliance</span></small></div>
+    <div class="bar c" style="--c:2;--s:15;--e:25">Stonetalon Mountains <small>15–25<span class="sr">, Contested</span></small></div>
+    <div class="bar" style="--c:3;--s:18;--e:30">Duskwood <small>18–30<span class="sr">, Alliance</span></small></div>
+    <div class="bar c" style="--c:4;--s:19;--e:30">Ashenvale <small>19–30<span class="sr">, Contested</span></small></div>
+    <div class="bar c" style="--c:6;--s:20;--e:31">Hillsbrad Foothills <small>20–31<span class="sr">, Contested</span></small></div>
+    <div class="bar c" style="--c:7;--s:20;--e:30">Wetlands <small>20–30<span class="sr">, Contested</span></small></div>
+    <div class="bar c" style="--c:1;--s:25;--e:35">Thousand Needles <small>25–35<span class="sr">, Contested</span></small></div>
+    <div class="bar c" style="--c:2;--s:27;--e:39">Alterac Mountains <small>27–39<span class="sr">, Contested</span></small></div>
+    <div class="bar c" style="--c:3;--s:30;--e:45">Stranglethorn Vale <small>30–45<span class="sr">, Contested</span></small></div>
+    <div class="bar c" style="--c:4;--s:30;--e:40">Arathi Highlands <small>30–40<span class="sr">, Contested</span></small></div>
+    <div class="bar c" style="--c:5;--s:30;--e:39">Desolace <small>30–39<span class="sr">, Contested</span></small></div>
+    <div class="bar c" style="--c:1;--s:36;--e:45">Badlands <small>36–45<span class="sr">, Contested</span></small></div>
+    <div class="bar c" style="--c:6;--s:36;--e:45">Dustwallow Marsh <small>36–45<span class="sr">, Contested</span></small></div>
+    <div class="bar c" style="--c:7;--s:36;--e:44">Riverglades <small>36–44<span class="sr">, Contested</span></small></div>
+    <div class="bar c" style="--c:8;--s:36;--e:43">Swamp of Sorrows <small>36–43<span class="sr">, Contested</span></small></div>
+    <div class="bar c" style="--c:2;--s:40;--e:50">Tanaris <small>40–50<span class="sr">, Contested</span></small></div>
+    <div class="bar c" style="--c:4;--s:41;--e:60">The Hinterlands <small>41–60<span class="sr">, Contested</span></small></div>
+    <div class="bar c" style="--c:5;--s:41;--e:50">Feralas <small>41–50<span class="sr">, Contested</span></small></div>
+    <div class="bar c" style="--c:9;--s:42;--e:55">Azshara <small>42–55<span class="sr">, Contested</span></small></div>
+    <div class="bar c" style="--c:8;--s:43;--e:52">Searing Gorge <small>43–52<span class="sr">, Contested</span></small></div>
+    <div class="bar c" style="--c:1;--s:46;--e:55">Blasted Lands <small>46–55<span class="sr">, Contested</span></small></div>
+    <div class="bar c" style="--c:3;--s:47;--e:54">Felwood <small>47–54<span class="sr">, Contested</span></small></div>
+    <div class="bar c" style="--c:6;--s:48;--e:55">Un'Goro Crater <small>48–55<span class="sr">, Contested</span></small></div>
+    <div class="bar c" style="--c:2;--s:50;--e:60">Deadwind Pass <small>50–60<span class="sr">, Contested</span></small></div>
+    <div class="bar c" style="--c:5;--s:50;--e:59">Burning Steppes <small>50–59<span class="sr">, Contested</span></small></div>
+    <div class="bar c" style="--c:7;--s:51;--e:57">Western Plaguelands <small>51–57<span class="sr">, Contested</span></small></div>
+    <div class="bar c" style="--c:3;--s:54;--e:59">Eastern Plaguelands <small>54–59<span class="sr">, Contested</span></small></div>
+    <div class="bar c" style="--c:1;--s:55;--e:60">Winterspring <small>55–60<span class="sr">, Contested</span></small></div>
+    <div class="bar c" style="--c:6;--s:55;--e:59">Silithus <small>55–59<span class="sr">, Contested</span></small></div>
+    <div class="bar c short" style="--c:3;--s:59;--e:60">Mount Hyjal <small>59–60<span class="sr">, Contested</span></small></div>
+  </div>
+  <p class="nolevel">No level range given: Shen'dralas, Blackrock Mountain, Deeprun Tram, Gilneas, Shark-Infested Waters, Whelgar's Excavation Site, Half-Pint Tavern, Caverns of Time, The Veiled Sea, Hyjal Crater, Ruins of Gilneas.</p>
+</body>
+</html>

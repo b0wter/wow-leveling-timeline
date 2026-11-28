@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dungeon Levels</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav><a href="index.html">Timeline</a><a href="dungeons.html" aria-current="page">Dungeons</a><a href="zones.html">Zones</a></nav>
+  <h1>Dungeon levels</h1>
+  <ul class="legend">
+    <li style="--fill:var(--bar);--edge:var(--bar-edge)">Alliance</li>
+    <li style="--fill:var(--horde);--edge:var(--horde-edge)">Horde</li>
+    <li style="--fill:var(--neutral);--edge:var(--neutral-edge)">Contested</li>
+  </ul>
+  <!-- --c = lane (1–9), --s/--e = start/end level. Bars are listed by start level so screen readers read them in order. -->
+  <div class="chart">
+    <div class="tick" style="--l:10"><span>10</span></div>
+    <div class="tick" style="--l:15"><span>15</span></div>
+    <div class="tick" style="--l:20"><span>20</span></div>
+    <div class="tick" style="--l:25"><span>25</span></div>
+    <div class="tick" style="--l:30"><span>30</span></div>
+    <div class="tick" style="--l:35"><span>35</span></div>
+    <div class="tick" style="--l:40"><span>40</span></div>
+    <div class="tick" style="--l:45"><span>45</span></div>
+    <div class="tick" style="--l:50"><span>50</span></div>
+    <div class="tick" style="--l:55"><span>55</span></div>
+    <div class="tick" style="--l:60"><span>60</span></div>
+
+    <div class="bar" style="--c:1;--s:13;--e:18">The Hall of Thanes <small>13–18<span class="sr">, Alliance</span></small></div>
+    <div class="bar h" style="--c:2;--s:13;--e:18">Ragefire Chasm <small>13–18<span class="sr">, Horde</span></small></div>
+    <div class="bar c" style="--c:3;--s:15;--e:25">Wailing Caverns <small>15–25<span class="sr">, Contested</span></small></div>
+    <div class="bar h" style="--c:4;--s:15;--e:20">Ruins of Lordaeron <small>15–20<span class="sr">, Horde</span></small></div>
+    <div class="bar c" style="--c:1;--s:18;--e:23">The Deadmines <small>18–23<span class="sr">, Contested</span></small></div>
+    <div class="bar c" style="--c:2;--s:22;--e:30">Shadowfang Keep <small>22–30<span class="sr">, Contested</span></small></div>
+    <div class="bar" style="--c:4;--s:22;--e:30">The Stockade <small>22–30<span class="sr">, Alliance</span></small></div>
+    <div class="bar c" style="--c:1;--s:24;--e:32">Blackfathom Deeps <small>24–32<span class="sr">, Contested</span></small></div>
+    <div class="bar c" style="--c:5;--s:24;--e:29">Excavation Site: Wetlands <small>24–29<span class="sr">, Contested</span></small></div>
+    <div class="bar c" style="--c:3;--s:28;--e:38">Scarlet Monastery: Graveyard <small>28–38<span class="sr">, Contested</span></small></div>
+    <div class="bar c" style="--c:6;--s:28;--e:33">City of Dalaran <small>28–33<span class="sr">, Contested</span></small></div>
+    <div class="bar c" style="--c:5;--s:29;--e:39">Scarlet Monastery: Library <small>29–39<span class="sr">, Contested</span></small></div>
+    <div class="bar c" style="--c:7;--s:29;--e:38">Gnomeregan <small>29–38<span class="sr">, Contested</span></small></div>
+    <div class="bar c" style="--c:2;--s:30;--e:40">Razorfen Kraul <small>30–40<span class="sr">, Contested</span></small></div>
+    <div class="bar c" style="--c:1;--s:32;--e:42">Scarlet Monastery: Armory <small>32–42<span class="sr">, Contested</span></small></div>
+    <div class="bar c" style="--c:4;--s:35;--e:45">Scarlet Monastery: Cathedral <small>35–45<span class="sr">, Contested</span></small></div>
+    <div class="bar c" style="--c:6;--s:35;--e:40">The Drowned City <small>35–40<span class="sr">, Contested</span></small></div>
+    <div class="bar c" style="--c:2;--s:40;--e:50">Razorfen Downs <small>40–50<span class="sr">, Contested</span></small></div>
+    <div class="bar c" style="--c:3;--s:40;--e:45">Krol'dok Stronghold <small>40–45<span class="sr">, Contested</span></small></div>
+    <div class="bar c" style="--c:1;--s:42;--e:52">Uldaman <small>42–52<span class="sr">, Contested</span></small></div>
+    <div class="bar c" style="--c:5;--s:44;--e:54">Zul'Farrak <small>44–54<span class="sr">, Contested</span></small></div>
+    <div class="bar c" style="--c:3;--s:45;--e:53">Maraudon: Wicked Grotto <small>45–53<span class="sr">, Contested</span></small></div>
+    <div class="bar c" style="--c:4;--s:45;--e:53">Maraudon: Foulspore Cavern <small>45–53<span class="sr">, Contested</span></small></div>
+    <div class="bar c" style="--c:6;--s:48;--e:57">Maraudon: Earth Song Falls <small>48–57<span class="sr">, Contested</span></small></div>
+    <div class="bar c" style="--c:7;--s:48;--e:53">Alcaz Prison <small>48–53<span class="sr">, Contested</span></small></div>
+    <div class="bar c" style="--c:2;--s:50;--e:60">Temple of Atal'Hakkar (Sunken Temple) <small>50–60<span class="sr">, Contested</span></small></div>
+    <div class="bar c" style="--c:1;--s:52;--e:60">Blackrock Depths <small>52–60<span class="sr">, Contested</span></small></div>
+    <div class="bar c" style="--c:3;--s:55;--e:60">Blackmaw Hold <small>55–60<span class="sr">, Contested</span></small></div>
+    <div class="bar c" style="--c:4;--s:55;--e:60">Lower Blackrock Spire <small>55–60<span class="sr">, Contested</span></small></div>
+    <div class="bar c short" style="--c:5;--s:58;--e:60">Shaper's Terrace <small>58–60<span class="sr">, Contested</span></small></div>
+    <div class="bar c short" style="--c:6;--s:58;--e:60">Upper Blackrock Spire <small>58–60<span class="sr">, Contested</span></small></div>
+    <div class="bar c short" style="--c:7;--s:58;--e:60">Dire Maul <small>58–60<span class="sr">, Contested</span></small></div>
+    <div class="bar c short" style="--c:8;--s:58;--e:60">Scholomance <small>58–60<span class="sr">, Contested</span></small></div>
+    <div class="bar c short" style="--c:9;--s:58;--e:60">Stratholme <small>58–60<span class="sr">, Contested</span></small></div>
+  </div>
+</body>
+</html>
