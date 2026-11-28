@@ -28,7 +28,8 @@ jobs:
         # only what the timeline needs; the old dungeons/zones pages and test files stay out
         run: |
           mkdir _site
-          cp index.html style.css app.js data.js _site/
+          cp index.html style.css app.js data.js manifest.webmanifest sw.js _site/
+          cp -r icons _site/
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
       - id: deployment

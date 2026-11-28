@@ -181,3 +181,24 @@ dialog::backdrop { background: rgb(0 0 0 / .6); }
 dialog h2 { font-size: 1.1rem; margin: 0 0 12px; }
 dialog form { display: flex; flex-direction: column; gap: 8px; }
 dialog .secondary { background: transparent; }
+
+/* "My level" line and its tag on the axis; zones and dungeons below that level fade */
+.timeline .you {
+  grid-column: calc(var(--l) + 1); grid-row: 1 / -1;
+  border-left: 2px solid #22d3ee; margin-left: -1px; z-index: 2; pointer-events: none;
+}
+.timeline .you-tag {
+  grid-column: calc(var(--l) + 1); grid-row: var(--axis); align-self: center; justify-self: start;
+  transform: translateX(-50%); z-index: 3; pointer-events: none;
+  background: #22d3ee; color: #111; font-weight: 700; padding: 0 5px; border-radius: 4px; white-space: nowrap;
+}
+.timeline .you[hidden], .timeline .you-tag[hidden] { display: none; }
+.bar[data-old]:not([data-mark="hide"]) { opacity: .5; }
+
+.toolbar label { display: inline-flex; align-items: center; gap: 6px; }
+select, input {
+  font: inherit; color: var(--fg); background: #2a2a2a;
+  border: 1px solid var(--neutral-edge); border-radius: 6px; padding: 7px 8px;
+}
+#level { width: 4.5em; }
+button:disabled, select:disabled, input:disabled { opacity: .5; cursor: default; }

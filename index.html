@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Levels Timeline</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#1b1b1b">
 </head>
 <body>
   <h1>Zones and dungeons by level</h1>
@@ -19,7 +22,14 @@
     <li data-mark="start" style="--fill:var(--start);--edge:var(--start-edge)">Started</li>
     <li data-mark="hide" style="--fill:var(--neutral);--edge:var(--neutral-edge)">Blacklisted</li>
   </ul>
-  <p class="nolevel">Zones above the level line, dungeons below. Tap a bar to mark it. Scroll sideways to see all levels.</p>
+  <p class="nolevel">Zones above the level line, dungeons below. Tap a bar to mark it. Enter your level to jump there; zones you've outlevelled fade. Scroll sideways to see all levels.</p>
+  <div class="toolbar">
+    <label>Character <select id="char"></select></label>
+    <button type="button" id="char-new">New</button>
+    <button type="button" id="char-rename">Rename</button>
+    <button type="button" id="char-delete">Delete</button>
+    <label>My level <input type="number" id="level" min="1" max="60" inputmode="numeric" placeholder="–"></label>
+  </div>
   <div class="toolbar">
     <button type="button" id="share">Copy share link</button>
     <button type="button" id="hide-horde" aria-pressed="false">Blacklist Horde</button>
@@ -28,8 +38,8 @@
     <span id="status" role="status"></span>
   </div>
   <div id="shared-banner" class="banner" hidden>
-    <span>You're viewing someone else's marks. Your own marks are unchanged.</span>
-    <button type="button" id="keep">Keep this (replaces mine)</button>
+    <span>You're viewing someone else's marks. Your own characters are unchanged.</span>
+    <button type="button" id="keep">Save as new character</button>
     <button type="button" id="back">Back to mine</button>
   </div>
   <dialog id="mark-dialog" aria-labelledby="mark-title">
