@@ -248,6 +248,13 @@ if (typeof document !== "undefined") {
     editing = null;
     dialog.returnValue = "";
   });
+  // a click on the backdrop targets the dialog itself but lands outside its box: treat it as Cancel
+  dialog.addEventListener("click", (e) => {
+    if (e.target !== dialog) return;
+    const r = dialog.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close("cancel");
+  });
+
   for (const bar of bars) {
     bar.tabIndex = 0;
     bar.setAttribute("role", "button");
