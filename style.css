@@ -156,13 +156,10 @@ nav a[aria-current] { color: var(--fg); text-decoration: none; }
 .timeline .bar[role="button"] { cursor: pointer; }
 .timeline .bar:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
 .bar[data-mark="hide"] { opacity: .25; }
-.bar[data-mark="done"] { outline: 2px solid #22c55e; outline-offset: 1px; }
-.bar[data-mark="want"] { outline: 2px dashed #facc15; outline-offset: 1px; }
-.bar[data-mark="done"] .n::before { content: "✓ "; color: #22c55e; }
-.bar[data-mark="want"] .n::before { content: "★ "; color: #facc15; }
-.legend.marks li::before { display: none; }
-.legend.marks li[data-mark="done"] { color: #22c55e; }
-.legend.marks li[data-mark="want"] { color: #facc15; }
+/* marks replace the faction colours: faint fill plus a solid border in the mark's colour */
+:root { --done: #183424; --done-edge: #22c55e; --want: #3a3415; --want-edge: #facc15; }
+.bar[data-mark="done"] { background: var(--done); border-color: var(--done-edge); }
+.bar[data-mark="want"] { background: var(--want); border-color: var(--want-edge); }
 .legend.marks li[data-mark="hide"] { opacity: .5; }
 
 button {
