@@ -212,9 +212,10 @@ if (typeof document !== "undefined") {
   // Wowhead links only ever point into its /forever/ section: Classic and retail pages for the same instance differ.
   const itemById = new Map([...ZONES, ...DUNGEONS].map((it) => [String(it.id), it]));
   function wowheadLinks(it) {
-    if (typeof it.wowhead === "string") return [["Bosses & loot on Wowhead", it.wowhead]];
-    if (Array.isArray(it.wowhead)) return it.wowhead.map(([label, url]) => [`Bosses & loot on Wowhead: ${label}`, url]);
-    return [["Search on Wowhead", `https://www.wowhead.com/forever/search?q=${encodeURIComponent(it.name)}`]];
+    const label = (url) => (url.includes("/dungeon-journal/") ? "Bosses & loot on Wowhead" : "Open on Wowhead");
+    if (typeof it.wowhead === "string") return [[label(it.wowhead), it.wowhead]];
+    if (Array.isArray(it.wowhead)) return it.wowhead.map(([wing, url]) => [`${label(url)}: ${wing}`, url]);
+    return [];
   }
   function fillInfo(it) {
     const info = $("mark-info");
