@@ -185,7 +185,8 @@ nav a[aria-current] { color: var(--fg); text-decoration: none; }
   border: 1px solid currentColor; border-radius: 50%; font-size: .75em; font-weight: 600; line-height: 1;
   color: #b5b5b5; align-self: center;
 }
-.legend.continents li::before { content: none; }
+.legend.continents li:not(.dashed)::before { content: none; }
+.legend li.dashed::before { border-style: dashed; width: 26px; }  /* wide enough for the dashes to show */
 .legend.continents .ct { margin-right: 6px; }
 .legend.marks li[data-mark="hide"] { opacity: .5; }
 
