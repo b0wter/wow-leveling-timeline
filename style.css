@@ -151,14 +151,14 @@ nav a[aria-current] { color: var(--fg); text-decoration: none; }
 /* single line: the name is cut with "…" when the bar is too narrow, the level range never is */
 .timeline .bar .n { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .timeline .bar small { flex-shrink: 0; }
-/* levels only some sources give: dashed, fainter extensions left (--xl levels) and right (--xr levels) of the core.
+/* levels only some sources give: dashed extensions left (--xl levels) and right (--xr levels) of the core.
    The core drops its border on that side so both read as one bar. Colours follow the bar's faction/mark. */
 .timeline .bar[data-xl] { border-left-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; }
 .timeline .bar[data-xr] { border-right-width: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; }
 .timeline .bar[data-xl]::before, .timeline .bar[data-xr]::after {
   content: ""; position: absolute; top: -2px; bottom: -2px;
   border: 2px dashed; border-color: inherit;
-  background-color: inherit; background-image: linear-gradient(rgb(27 27 27 / .55), rgb(27 27 27 / .55));
+  background: inherit;
 }
 .timeline .bar[data-xl]::before { right: 100%; width: calc(var(--xl) * var(--u)); border-right: 0; border-radius: 6px 0 0 6px; }
 .timeline .bar[data-xr]::after { left: 100%; width: calc(var(--xr) * var(--u)); border-left: 0; border-radius: 0 6px 6px 0; }
