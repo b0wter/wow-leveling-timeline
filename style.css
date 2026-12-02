@@ -160,6 +160,12 @@ nav a[aria-current] { color: var(--fg); text-decoration: none; }
   border: 2px dashed; border-color: inherit;
   background: inherit;
 }
+/* the outer level of each dashed part, in its outer corner; alt text "" keeps it out of screen readers (the menu says it) */
+.timeline .bar[data-xl]::before, .timeline .bar[data-xr]::after {
+  box-sizing: border-box; display: flex; align-items: center; padding: 0 3px; text-indent: 0; font-size: .7rem; color: var(--muted);
+}
+.timeline .bar[data-xl]::before { content: attr(data-xl) / ""; }
+.timeline .bar[data-xr]::after { content: attr(data-xr) / ""; justify-content: flex-end; }
 .timeline .bar[data-xl]::before { right: 100%; width: calc(var(--xl) * var(--u)); border-right: 0; border-radius: 6px 0 0 6px; }
 .timeline .bar[data-xr]::after { left: 100%; width: calc(var(--xr) * var(--u)); border-left: 0; border-radius: 0 6px 6px 0; }
 .timeline .bar.short > span { max-width: none; }  /* short-bar labels sit outside the bar, so don't squeeze them to its width */

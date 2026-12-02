@@ -90,8 +90,8 @@ if (typeof document !== "undefined") {
     bar.dataset.max = it.max;
     bar.style.cssText = `--r:${row};--s:${it.min};--e:${it.max}`;
     // levels only some sources give: a dashed outline around the core bar
-    if (it.lo < it.min) { bar.dataset.xl = ""; bar.style.setProperty("--xl", it.min - it.lo); }
-    if (it.hi > it.max) { bar.dataset.xr = ""; bar.style.setProperty("--xr", it.hi - it.max); }
+    if (it.lo < it.min) { bar.dataset.xl = it.lo; bar.style.setProperty("--xl", it.min - it.lo); }
+    if (it.hi > it.max) { bar.dataset.xr = it.hi; bar.style.setProperty("--xr", it.hi - it.max); }
     const label = document.createElement("span");
     const name = document.createElement("span");
     name.className = "n";
