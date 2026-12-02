@@ -13,12 +13,13 @@ const LABEL_ROOM = 8; // levels kept free after a short bar so its label doesn't
 
 // Greedy interval packing (optimal for intervals): returns Map id -> lane (1-based) and the lane count.
 function pack(items) {
-  const sorted = [...items].sort((a, b) => a.min - b.min || b.max - a.max);
+  // lanes use the full (dashed) range where there is one
+  const sorted = [...items].sort((a, b) => (a.lo ?? a.min) - (b.lo ?? b.min) || b.max - a.max);
   const ends = [];
   const lane = new Map();
   for (const it of sorted) {
-    const reserve = it.max - it.min < SHORT ? it.max + LABEL_ROOM : it.max;
-    let i = ends.findIndex((end) => end <= it.min);
+    const reserve = Math.max(it.hi ?? it.max, it.max - it.min < SHORT ? it.max + LABEL_ROOM : it.max);
+    let i = ends.findIndex((end) => end <= (it.lo ?? it.min));
     if (i === -1) { i = ends.length; ends.push(reserve); } else ends[i] = reserve;
     lane.set(it.id, i + 1);
   }
@@ -88,6 +89,8 @@ if (typeof document !== "undefined") {
     bar.dataset.faction = it.faction;
     bar.dataset.max = it.max;
     bar.style.cssText = `--r:${row};--s:${it.min};--e:${it.max}`;
+    // levels only some sources give: a dashed outline around the core bar
+    if (it.lo != null) { bar.dataset.ext = ""; bar.style.cssText += `;--xl:${it.min - it.lo};--xr:${it.hi - it.max}`; }
     const label = document.createElement("span");
     const name = document.createElement("span");
     name.className = "n";
@@ -229,6 +232,7 @@ if (typeof document !== "undefined") {
     info.replaceChildren();
     const where = [it.continent, it.location].filter(Boolean).join(" · ");
     if (where) info.append(Object.assign(document.createElement("span"), { textContent: where }));
+    if (it.lo != null) info.append(Object.assign(document.createElement("span"), { textContent: `Core levels ${it.min}–${it.max} · some sources ${it.lo}–${it.hi}` }));
     for (const [text, href] of wowheadLinks(it)) {
       info.append(Object.assign(document.createElement("a"), { textContent: text, href, target: "_blank", rel: "noopener" }));
     }

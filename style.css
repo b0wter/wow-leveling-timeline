@@ -151,6 +151,13 @@ nav a[aria-current] { color: var(--fg); text-decoration: none; }
 /* single line: the name is cut with "…" when the bar is too narrow, the level range never is */
 .timeline .bar .n { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .timeline .bar small { flex-shrink: 0; }
+/* dashed outline for levels only some sources give; --xl/--xr = extra levels left/right of the core.
+   Offsets are from the padding box, hence the 2px border; the 3px bar margins cancel out. */
+.timeline .bar[data-ext]::before {
+  content: ""; position: absolute; top: -2px; bottom: -2px; z-index: -1;
+  left: calc(-2px - var(--xl) * var(--u)); right: calc(-2px - var(--xr) * var(--u));
+  border: 2px dashed; border-color: inherit; border-radius: 6px;
+}
 .timeline .bar.short > span { max-width: none; }  /* short-bar labels sit outside the bar, so don't squeeze them to its width */
 
 /* Marks on the timeline (app.js sets data-mark on a bar) */

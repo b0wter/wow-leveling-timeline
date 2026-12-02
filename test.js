@@ -45,14 +45,18 @@ for (const x of all) {
   assert.ok(Number.isInteger(x.id) && x.id > 0 && x.id < 10000, `bad id ${x.id}`);
   assert.ok(x.min >= 0 && x.max <= 60 && x.min < x.max, `bad range for ${x.name}`);
   assert.ok(["Alliance", "Horde", "Contested"].includes(x.faction), `bad faction for ${x.name}`);
+  // optional full range: both or neither, around the core, and wider than it
+  if (x.lo != null || x.hi != null) {
+    assert.ok(x.lo >= 0 && x.lo <= x.min && x.hi >= x.max && x.hi <= 60 && (x.lo < x.min || x.hi > x.max), `bad lo/hi for ${x.name}`);
+  }
 }
 // packing: bars sharing a lane never overlap (short bars also keep room for their label)
 for (const items of [ZONES, DUNGEONS]) {
   const { lane } = pack(items);
   for (const a of items) for (const b of items) {
     if (a === b || lane.get(a.id) !== lane.get(b.id)) continue;
-    const endA = a.max - a.min < 3 ? a.max + 8 : a.max;
-    assert.ok(endA <= b.min || b.max <= a.min, `${a.name} overlaps ${b.name}`);
+    const endA = Math.max(a.hi ?? a.max, a.max - a.min < 3 ? a.max + 8 : a.max);
+    assert.ok(endA <= (b.lo ?? b.min) || (b.hi ?? b.max) <= (a.lo ?? a.min), `${a.name} overlaps ${b.name}`);
   }
 }
 // continent, location and Wowhead links: only Forever pages (Wowhead's Classic/retail pages differ)

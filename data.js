@@ -1,10 +1,12 @@
 // Level data for the timeline. app.js draws the chart from this; edit data here, not in index.html.
 // id: fixed number used in saved marks and share links. Never change or reuse an id; give new entries the next free number.
 // faction: "Alliance", "Horde" or "Contested". continent: "Eastern Kingdoms", "Kalimdor" or null (unknown).
+// min/max: core levels, where all sources agree. lo/hi (optional): widest range any source gives; drawn dashed.
 // location: where it is (for dungeons: where the entrance is), or null.
 // wowhead: Wowhead WoW: Forever page: the zone page, or for dungeons the dungeon-journal page (bosses and loot), a list of
 // [label, url] for several wings, or the dungeon's zone page when the journal has none. Only use /forever/ pages: Wowhead also has Classic and retail pages that differ.
 // Zone links and zone continents checked against Wowhead Forever's zone data (its zone search results).
+// Dungeon level sources: the original level chart, a leveling guide table and Blizzard's ranges ("25+" only gives a lower bound).
 // Sources: Blizzard's "Explore the New Dungeons of WoW: Forever" article for the 9 new dungeons; journal links from
 // wowhead.com/forever/dungeon-journal; continents/locations of the original zones and dungeons from the classic world.
 const ZONES = [
@@ -53,38 +55,38 @@ const ZONES = [
 ];
 
 const DUNGEONS = [
-  { id: 43, name: "The Hall of Thanes", min: 13, max: 18, faction: "Alliance", continent: "Eastern Kingdoms", location: "Dun Morogh (beneath Ironforge)", wowhead: "https://www.wowhead.com/forever/dungeon-journal/the-hall-of-thanes" },
+  { id: 43, name: "The Hall of Thanes", min: 13, max: 18, lo: 13, hi: 20, faction: "Alliance", continent: "Eastern Kingdoms", location: "Dun Morogh (beneath Ironforge)", wowhead: "https://www.wowhead.com/forever/dungeon-journal/the-hall-of-thanes" },
   { id: 44, name: "Ragefire Chasm", min: 13, max: 18, faction: "Horde", continent: "Kalimdor", location: "Orgrimmar (Cleft of Shadow)", wowhead: "https://www.wowhead.com/forever/dungeon-journal/ragefire-chasm" },
-  { id: 45, name: "Wailing Caverns", min: 15, max: 24, faction: "Contested", continent: "Kalimdor", location: "The Barrens", wowhead: "https://www.wowhead.com/forever/dungeon-journal/wailing-caverns" },
-  { id: 46, name: "Ruins of Lordaeron", min: 15, max: 20, faction: "Horde", continent: "Eastern Kingdoms", location: "Tirisfal Glades (ruins above the Undercity)", wowhead: "https://www.wowhead.com/forever/dungeon-journal/ruins-of-lordaeron" },
-  { id: 47, name: "The Deadmines", min: 17, max: 26, faction: "Contested", continent: "Eastern Kingdoms", location: "Westfall (Moonbrook)", wowhead: "https://www.wowhead.com/forever/dungeon-journal/the-deadmines" },
-  { id: 48, name: "Shadowfang Keep", min: 20, max: 30, faction: "Contested", continent: "Eastern Kingdoms", location: "Silverpine Forest", wowhead: "https://www.wowhead.com/forever/dungeon-journal/shadowfang-keep" },
-  { id: 49, name: "The Stockade", min: 24, max: 32, faction: "Alliance", continent: "Eastern Kingdoms", location: "Stormwind City", wowhead: "https://www.wowhead.com/forever/dungeon-journal/the-stockade" },
+  { id: 45, name: "Wailing Caverns", min: 15, max: 24, lo: 15, hi: 25, faction: "Contested", continent: "Kalimdor", location: "The Barrens", wowhead: "https://www.wowhead.com/forever/dungeon-journal/wailing-caverns" },
+  { id: 46, name: "Ruins of Lordaeron", min: 15, max: 20, lo: 15, hi: 22, faction: "Horde", continent: "Eastern Kingdoms", location: "Tirisfal Glades (ruins above the Undercity)", wowhead: "https://www.wowhead.com/forever/dungeon-journal/ruins-of-lordaeron" },
+  { id: 47, name: "The Deadmines", min: 18, max: 23, lo: 17, hi: 26, faction: "Contested", continent: "Eastern Kingdoms", location: "Westfall (Moonbrook)", wowhead: "https://www.wowhead.com/forever/dungeon-journal/the-deadmines" },
+  { id: 48, name: "Shadowfang Keep", min: 22, max: 30, lo: 20, hi: 30, faction: "Contested", continent: "Eastern Kingdoms", location: "Silverpine Forest", wowhead: "https://www.wowhead.com/forever/dungeon-journal/shadowfang-keep" },
+  { id: 49, name: "The Stockade", min: 24, max: 30, lo: 22, hi: 32, faction: "Alliance", continent: "Eastern Kingdoms", location: "Stormwind City", wowhead: "https://www.wowhead.com/forever/dungeon-journal/the-stockade" },
   { id: 50, name: "Blackfathom Deeps", min: 24, max: 32, faction: "Contested", continent: "Kalimdor", location: "Ashenvale (Zoram Strand)", wowhead: "https://www.wowhead.com/forever/dungeon-journal/blackfathom-deeps" },
-  { id: 51, name: "Excavation Site: Wetlands", min: 26, max: 31, faction: "Contested", continent: "Eastern Kingdoms", location: "Wetlands (Whelgar's Excavation Site)", wowhead: "https://www.wowhead.com/forever/dungeon-journal/excavation-site-wetlands" },
-  { id: 52, name: "Scarlet Monastery: Graveyard", min: 30, max: 38, faction: "Contested", continent: "Eastern Kingdoms", location: "Tirisfal Glades (Scarlet Monastery)", wowhead: "https://www.wowhead.com/forever/dungeon-journal/scarlet-monastery-graveyard" },
-  { id: 53, name: "City of Dalaran", min: 28, max: 33, faction: "Contested", continent: "Eastern Kingdoms", location: "Alterac Mountains (through the sewers)", wowhead: "https://www.wowhead.com/forever/dungeon-journal/city-of-dalaran" },
-  { id: 54, name: "Scarlet Monastery: Library", min: 33, max: 41, faction: "Contested", continent: "Eastern Kingdoms", location: "Tirisfal Glades (Scarlet Monastery)", wowhead: "https://www.wowhead.com/forever/dungeon-journal/scarlet-monastery-library" },
+  { id: 51, name: "Excavation Site: Wetlands", min: 26, max: 29, lo: 24, hi: 33, faction: "Contested", continent: "Eastern Kingdoms", location: "Wetlands (Whelgar's Excavation Site)", wowhead: "https://www.wowhead.com/forever/dungeon-journal/excavation-site-wetlands" },
+  { id: 52, name: "Scarlet Monastery: Graveyard", min: 30, max: 38, lo: 28, hi: 38, faction: "Contested", continent: "Eastern Kingdoms", location: "Tirisfal Glades (Scarlet Monastery)", wowhead: "https://www.wowhead.com/forever/dungeon-journal/scarlet-monastery-graveyard" },
+  { id: 53, name: "City of Dalaran", min: 28, max: 33, lo: 28, hi: 35, faction: "Contested", continent: "Eastern Kingdoms", location: "Alterac Mountains (through the sewers)", wowhead: "https://www.wowhead.com/forever/dungeon-journal/city-of-dalaran" },
+  { id: 54, name: "Scarlet Monastery: Library", min: 33, max: 39, lo: 29, hi: 41, faction: "Contested", continent: "Eastern Kingdoms", location: "Tirisfal Glades (Scarlet Monastery)", wowhead: "https://www.wowhead.com/forever/dungeon-journal/scarlet-monastery-library" },
   { id: 55, name: "Gnomeregan", min: 29, max: 38, faction: "Contested", continent: "Eastern Kingdoms", location: "Dun Morogh", wowhead: "https://www.wowhead.com/forever/dungeon-journal/gnomeregan" },
-  { id: 56, name: "Razorfen Kraul", min: 29, max: 38, faction: "Contested", continent: "Kalimdor", location: "The Barrens (south)", wowhead: "https://www.wowhead.com/forever/dungeon-journal/razorfen-kraul" },
-  { id: 57, name: "Scarlet Monastery: Armory", min: 36, max: 44, faction: "Contested", continent: "Eastern Kingdoms", location: "Tirisfal Glades (Scarlet Monastery)", wowhead: "https://www.wowhead.com/forever/dungeon-journal/scarlet-monastery-armory" },
-  { id: 58, name: "Scarlet Monastery: Cathedral", min: 38, max: 46, faction: "Contested", continent: "Eastern Kingdoms", location: "Tirisfal Glades (Scarlet Monastery)", wowhead: "https://www.wowhead.com/forever/dungeon-journal/scarlet-monastery-cathedral" },
+  { id: 56, name: "Razorfen Kraul", min: 30, max: 38, lo: 29, hi: 40, faction: "Contested", continent: "Kalimdor", location: "The Barrens (south)", wowhead: "https://www.wowhead.com/forever/dungeon-journal/razorfen-kraul" },
+  { id: 57, name: "Scarlet Monastery: Armory", min: 36, max: 42, lo: 32, hi: 44, faction: "Contested", continent: "Eastern Kingdoms", location: "Tirisfal Glades (Scarlet Monastery)", wowhead: "https://www.wowhead.com/forever/dungeon-journal/scarlet-monastery-armory" },
+  { id: 58, name: "Scarlet Monastery: Cathedral", min: 38, max: 45, lo: 35, hi: 46, faction: "Contested", continent: "Eastern Kingdoms", location: "Tirisfal Glades (Scarlet Monastery)", wowhead: "https://www.wowhead.com/forever/dungeon-journal/scarlet-monastery-cathedral" },
   { id: 59, name: "The Drowned City", min: 35, max: 40, faction: "Contested", continent: "Eastern Kingdoms", location: "Off the Stranglethorn Vale coast, west of Grom'gol", wowhead: "https://www.wowhead.com/forever/zone=16550/the-drowned-city" },
-  { id: 60, name: "Razorfen Downs", min: 25, max: 46, faction: "Contested", continent: "Kalimdor", location: "The Barrens (south)", wowhead: "https://www.wowhead.com/forever/dungeon-journal/razorfen-downs" },
+  { id: 60, name: "Razorfen Downs", min: 40, max: 46, lo: 25, hi: 50, faction: "Contested", continent: "Kalimdor", location: "The Barrens (south)", wowhead: "https://www.wowhead.com/forever/dungeon-journal/razorfen-downs" },
   { id: 61, name: "Krol'dok Stronghold", min: 40, max: 45, faction: "Contested", continent: "Eastern Kingdoms", location: "Riverglades", wowhead: "https://www.wowhead.com/forever/zone=16842/kroldok-stronghold" },
-  { id: 62, name: "Uldaman", min: 30, max: 51, faction: "Contested", continent: "Eastern Kingdoms", location: "Badlands", wowhead: "https://www.wowhead.com/forever/dungeon-journal/uldaman" },
+  { id: 62, name: "Uldaman", min: 42, max: 51, lo: 30, hi: 52, faction: "Contested", continent: "Eastern Kingdoms", location: "Badlands", wowhead: "https://www.wowhead.com/forever/dungeon-journal/uldaman" },
   { id: 63, name: "Zul'Farrak", min: 44, max: 54, faction: "Contested", continent: "Kalimdor", location: "Tanaris", wowhead: "https://www.wowhead.com/forever/dungeon-journal/zulfarrak" },
-  { id: 64, name: "Maraudon: Wicked Grotto", min: 45, max: 53, faction: "Contested", continent: "Kalimdor", location: "Desolace", wowhead: "https://www.wowhead.com/forever/dungeon-journal/maraudon" },
-  { id: 65, name: "Maraudon: Foulspore Cavern", min: 45, max: 53, faction: "Contested", continent: "Kalimdor", location: "Desolace", wowhead: "https://www.wowhead.com/forever/dungeon-journal/maraudon" },
-  { id: 66, name: "Maraudon: Earth Song Falls", min: 46, max: 55, faction: "Contested", continent: "Kalimdor", location: "Desolace", wowhead: "https://www.wowhead.com/forever/dungeon-journal/maraudon" },
+  { id: 64, name: "Maraudon: Wicked Grotto", min: 46, max: 53, lo: 45, hi: 55, faction: "Contested", continent: "Kalimdor", location: "Desolace", wowhead: "https://www.wowhead.com/forever/dungeon-journal/maraudon" },
+  { id: 65, name: "Maraudon: Foulspore Cavern", min: 46, max: 53, lo: 45, hi: 55, faction: "Contested", continent: "Kalimdor", location: "Desolace", wowhead: "https://www.wowhead.com/forever/dungeon-journal/maraudon" },
+  { id: 66, name: "Maraudon: Earth Song Falls", min: 48, max: 55, lo: 46, hi: 57, faction: "Contested", continent: "Kalimdor", location: "Desolace", wowhead: "https://www.wowhead.com/forever/dungeon-journal/maraudon" },
   { id: 67, name: "Alcaz Prison", min: 48, max: 53, faction: "Contested", continent: "Kalimdor", location: "Dustwallow Marsh (Alcaz Island)", wowhead: "https://www.wowhead.com/forever/zone=16620/alcaz-prison" },
   { id: 68, name: "Temple of Atal'Hakkar (Sunken Temple)", min: 50, max: 60, faction: "Contested", continent: "Eastern Kingdoms", location: "Swamp of Sorrows", wowhead: "https://www.wowhead.com/forever/dungeon-journal/the-temple-of-atalhakkar" },
   { id: 69, name: "Blackrock Depths", min: 52, max: 60, faction: "Contested", continent: "Eastern Kingdoms", location: "Blackrock Mountain", wowhead: "https://www.wowhead.com/forever/dungeon-journal/blackrock-depths" },
   { id: 70, name: "Blackmaw Hold", min: 55, max: 60, faction: "Contested", continent: "Kalimdor", location: "Azshara", wowhead: "https://www.wowhead.com/forever/zone=16554/blackmaw-hold" },
   { id: 71, name: "Lower Blackrock Spire", min: 55, max: 60, faction: "Contested", continent: "Eastern Kingdoms", location: "Blackrock Mountain", wowhead: "https://www.wowhead.com/forever/dungeon-journal/lower-blackrock-spire" },
   { id: 72, name: "Shaper's Terrace", min: 58, max: 60, faction: "Contested", continent: "Kalimdor", location: "Un'Goro Crater (northern hills)", wowhead: "https://www.wowhead.com/forever/zone=16667/the-shapers-terrace" },
-  { id: 73, name: "Upper Blackrock Spire", min: 59, max: 60, faction: "Contested", continent: "Eastern Kingdoms", location: "Blackrock Mountain", wowhead: "https://www.wowhead.com/forever/dungeon-journal/upper-blackrock-spire" },
-  { id: 74, name: "Dire Maul", min: 54, max: 60, faction: "Contested", continent: "Kalimdor", location: "Feralas", wowhead: [["East", "https://www.wowhead.com/forever/dungeon-journal/dire-maul-east"], ["West", "https://www.wowhead.com/forever/dungeon-journal/dire-maul-west"], ["North", "https://www.wowhead.com/forever/dungeon-journal/dire-maul-north"]] },
+  { id: 73, name: "Upper Blackrock Spire", min: 59, max: 60, lo: 58, hi: 60, faction: "Contested", continent: "Eastern Kingdoms", location: "Blackrock Mountain", wowhead: "https://www.wowhead.com/forever/dungeon-journal/upper-blackrock-spire" },
+  { id: 74, name: "Dire Maul", min: 58, max: 60, lo: 54, hi: 60, faction: "Contested", continent: "Kalimdor", location: "Feralas", wowhead: [["East", "https://www.wowhead.com/forever/dungeon-journal/dire-maul-east"], ["West", "https://www.wowhead.com/forever/dungeon-journal/dire-maul-west"], ["North", "https://www.wowhead.com/forever/dungeon-journal/dire-maul-north"]] },
   { id: 75, name: "Scholomance", min: 58, max: 60, faction: "Contested", continent: "Eastern Kingdoms", location: "Western Plaguelands (Caer Darrow)", wowhead: "https://www.wowhead.com/forever/dungeon-journal/scholomance" },
   { id: 76, name: "Stratholme", min: 58, max: 60, faction: "Contested", continent: "Eastern Kingdoms", location: "Eastern Plaguelands", wowhead: [["Undead side", "https://www.wowhead.com/forever/dungeon-journal/stratholme-undead"], ["Live side", "https://www.wowhead.com/forever/dungeon-journal/stratholme-live"]] },
 ];
