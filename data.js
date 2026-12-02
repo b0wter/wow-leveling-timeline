@@ -6,7 +6,7 @@
 // wowhead: Wowhead WoW: Forever page: the zone page, or for dungeons the dungeon-journal page (bosses and loot), a list of
 // [label, url] for several wings, or the dungeon's zone page when the journal has none. Only use /forever/ pages: Wowhead also has Classic and retail pages that differ.
 // Zone links and zone continents checked against Wowhead Forever's zone data (its zone search results).
-// Dungeon level sources: the original level chart, a leveling guide table and Blizzard's ranges ("25+" only gives a lower bound).
+// Dungeon level sources: the original level chart, a leveling guide table and Blizzard's ranges. Blizzard's "25+" (Razorfen Downs) and "30+" (Uldaman) are left out: beta-access levels, not ranges.
 // Sources: Blizzard's "Explore the New Dungeons of WoW: Forever" article for the 9 new dungeons; journal links from
 // wowhead.com/forever/dungeon-journal; continents/locations of the original zones and dungeons from the classic world.
 const ZONES = [
@@ -72,9 +72,9 @@ const DUNGEONS = [
   { id: 57, name: "Scarlet Monastery: Armory", min: 36, max: 42, lo: 32, hi: 44, faction: "Contested", continent: "Eastern Kingdoms", location: "Tirisfal Glades (Scarlet Monastery)", wowhead: "https://www.wowhead.com/forever/dungeon-journal/scarlet-monastery-armory" },
   { id: 58, name: "Scarlet Monastery: Cathedral", min: 38, max: 45, lo: 35, hi: 46, faction: "Contested", continent: "Eastern Kingdoms", location: "Tirisfal Glades (Scarlet Monastery)", wowhead: "https://www.wowhead.com/forever/dungeon-journal/scarlet-monastery-cathedral" },
   { id: 59, name: "The Drowned City", min: 35, max: 40, faction: "Contested", continent: "Eastern Kingdoms", location: "Off the Stranglethorn Vale coast, west of Grom'gol", wowhead: "https://www.wowhead.com/forever/zone=16550/the-drowned-city" },
-  { id: 60, name: "Razorfen Downs", min: 40, max: 46, lo: 25, hi: 50, faction: "Contested", continent: "Kalimdor", location: "The Barrens (south)", wowhead: "https://www.wowhead.com/forever/dungeon-journal/razorfen-downs" },
+  { id: 60, name: "Razorfen Downs", min: 40, max: 46, lo: 37, hi: 50, faction: "Contested", continent: "Kalimdor", location: "The Barrens (south)", wowhead: "https://www.wowhead.com/forever/dungeon-journal/razorfen-downs" },
   { id: 61, name: "Krol'dok Stronghold", min: 40, max: 45, faction: "Contested", continent: "Eastern Kingdoms", location: "Riverglades", wowhead: "https://www.wowhead.com/forever/zone=16842/kroldok-stronghold" },
-  { id: 62, name: "Uldaman", min: 42, max: 51, lo: 30, hi: 52, faction: "Contested", continent: "Eastern Kingdoms", location: "Badlands", wowhead: "https://www.wowhead.com/forever/dungeon-journal/uldaman" },
+  { id: 62, name: "Uldaman", min: 42, max: 51, lo: 41, hi: 52, faction: "Contested", continent: "Eastern Kingdoms", location: "Badlands", wowhead: "https://www.wowhead.com/forever/dungeon-journal/uldaman" },
   { id: 63, name: "Zul'Farrak", min: 44, max: 54, faction: "Contested", continent: "Kalimdor", location: "Tanaris", wowhead: "https://www.wowhead.com/forever/dungeon-journal/zulfarrak" },
   { id: 64, name: "Maraudon: Wicked Grotto", min: 46, max: 53, lo: 45, hi: 55, faction: "Contested", continent: "Kalimdor", location: "Desolace", wowhead: "https://www.wowhead.com/forever/dungeon-journal/maraudon" },
   { id: 65, name: "Maraudon: Foulspore Cavern", min: 46, max: 53, lo: 45, hi: 55, faction: "Contested", continent: "Kalimdor", location: "Desolace", wowhead: "https://www.wowhead.com/forever/dungeon-journal/maraudon" },
