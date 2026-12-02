@@ -151,6 +151,10 @@ nav a[aria-current] { color: var(--fg); text-decoration: none; }
 /* single line: the name is cut with "…" when the bar is too narrow, the level range never is */
 .timeline .bar .n { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .timeline .bar small { flex-shrink: 0; }
+/* core's first level before the name, last level pinned to the bar's right end; the name leaves room for it */
+.timeline .bar small.start { margin: 0 .35em 0 0; }
+.timeline .bar small.end { position: absolute; right: 6px; top: 50%; translate: 0 -50%; margin: 0; }
+.timeline .bar:not(.short) > span { max-width: calc(100% - 2.2em); }
 /* levels only some sources give: dashed extensions left (--xl levels) and right (--xr levels) of the core.
    The core drops its border on that side so both read as one bar. Colours follow the bar's faction/mark. */
 .timeline .bar[data-xl] { border-left-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; }

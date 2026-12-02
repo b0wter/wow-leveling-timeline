@@ -96,12 +96,19 @@ if (typeof document !== "undefined") {
     const name = document.createElement("span");
     name.className = "n";
     name.textContent = it.name;
-    const range = document.createElement("small");
-    range.textContent = `${it.min}–${it.max}`;
+    const short = it.max - it.min < SHORT;
+    const num = (text, cls) => {
+      const el = document.createElement("small");
+      el.textContent = text;
+      if (cls) el.className = cls;
+      if (!short) el.setAttribute("aria-hidden", "true");  // the sr text below reads the range once, in order
+      return el;
+    };
     const sr = document.createElement("span");
     sr.className = "sr";
-    sr.textContent = `, ${it.faction}` + (it.continent ? `, ${it.continent}` : "");
-    range.append(sr);
+    sr.textContent = (short ? "" : `, ${it.min}–${it.max}`) + `, ${it.faction}` + (it.continent ? `, ${it.continent}` : "");
+    // short bars keep "name 59–60" outside the bar; others put the core's first and last level at its edges
+    if (!short) label.append(num(it.min, "start"));
     if (it.continent) {
       const ct = document.createElement("span");
       ct.className = "ct";
@@ -109,8 +116,10 @@ if (typeof document !== "undefined") {
       ct.textContent = it.continent === "Kalimdor" ? "K" : "E";
       label.append(ct);
     }
-    label.append(name, range);
-    bar.append(label);
+    label.append(name);
+    if (short) label.append(num(`${it.min}–${it.max}`)); else bar.append(num(it.max, "end"));
+    label.append(sr);
+    bar.prepend(label);
     return bar;
   }
 
