@@ -55,7 +55,7 @@ for (const items of [ZONES, DUNGEONS]) {
   const { lane } = pack(items);
   for (const a of items) for (const b of items) {
     if (a === b || lane.get(a.id) !== lane.get(b.id)) continue;
-    const endA = Math.max(a.hi ?? a.max, a.max - a.min < 3 ? a.max + 8 : a.max);
+    const endA = Math.max(a.hi ?? a.max, (a.hi ?? a.max) - (a.lo ?? a.min) < 3 ? a.max + 8 : a.max);
     assert.ok(endA <= (b.lo ?? b.min) || (b.hi ?? b.max) <= (a.lo ?? a.min), `${a.name} overlaps ${b.name}`);
   }
 }

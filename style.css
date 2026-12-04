@@ -149,10 +149,8 @@ nav a[aria-current] { color: var(--fg); text-decoration: none; }
 /* short bars: label starts just past the bar's end instead of crossing its border (bar width = levels × --u) */
 /* two-row bars (dungeons): name in the top row, running over the dashed parts too; numbers in the bottom row */
 .timeline .bar.two { padding: 3px 6px; }
-.timeline .bar.two > span {
-  margin-left: calc(-1 * var(--xl, 0) * var(--u));
-  max-width: calc(100% + (var(--xl, 0) + var(--xr, 0)) * var(--u));
-}
+.timeline .bar.two > .full { position: absolute; z-index: 1; top: 3px; left: calc(6px - var(--xl, 0) * var(--u)); right: calc(6px - var(--xr, 0) * var(--u)); }
+.timeline .bar.two > .full > span { display: inline-flex; align-items: baseline; max-width: 100%; position: sticky; left: 6px; white-space: nowrap; }
 .timeline .bar.two small.start, .timeline .bar.two small.end { position: absolute; bottom: 3px; top: auto; translate: none; margin: 0; }
 .timeline .bar.two small.start { left: 6px; }
 .timeline .bar.two small.end { right: 6px; }

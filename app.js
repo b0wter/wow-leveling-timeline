@@ -12,13 +12,18 @@ const SHORT = 3;      // bars narrower than this many levels put their label aft
 const LABEL_ROOM = 8; // levels kept free after a short bar so its label doesn't run into the next bar
 
 // Greedy interval packing (optimal for intervals): returns Map id -> lane (1-based) and the lane count.
+// too narrow for a label inside, counting dashed parts: the label goes after the bar
+function isShort(it) {
+  return (it.hi ?? it.max) - (it.lo ?? it.min) < SHORT;
+}
+
 function pack(items) {
   // lanes use the full (dashed) range where there is one
   const sorted = [...items].sort((a, b) => (a.lo ?? a.min) - (b.lo ?? b.min) || b.max - a.max);
   const ends = [];
   const lane = new Map();
   for (const it of sorted) {
-    const reserve = Math.max(it.hi ?? it.max, it.max - it.min < SHORT ? it.max + LABEL_ROOM : it.max);
+    const reserve = Math.max(it.hi ?? it.max, isShort(it) ? it.max + LABEL_ROOM : it.max);
     let i = ends.findIndex((end) => end <= (it.lo ?? it.min));
     if (i === -1) { i = ends.length; ends.push(reserve); } else ends[i] = reserve;
     lane.set(it.id, i + 1);
@@ -85,7 +90,7 @@ if (typeof document !== "undefined") {
   // twoRows (dungeons): name on top, starting at the left end of the dashed part; level numbers in the row below
   function makeBar(it, row, twoRows) {
     const bar = document.createElement("div");
-    bar.className = "bar" + FACTION_CLASS[it.faction] + (it.max - it.min < SHORT ? " short" : twoRows ? " two" : "");
+    bar.className = "bar" + FACTION_CLASS[it.faction] + (isShort(it) ? " short" : twoRows ? " two" : "");
     bar.dataset.id = it.id;
     bar.dataset.faction = it.faction;
     bar.dataset.max = it.max;
@@ -97,7 +102,7 @@ if (typeof document !== "undefined") {
     const name = document.createElement("span");
     name.className = "n";
     name.textContent = it.name;
-    const short = it.max - it.min < SHORT;
+    const short = isShort(it);
     const num = (text, cls) => {
       const el = document.createElement("small");
       el.textContent = text;
@@ -120,7 +125,13 @@ if (typeof document !== "undefined") {
     label.append(name);
     if (short) label.append(num(`${it.min}–${it.max}`)); else bar.append(num(it.max, "end"));
     label.append(sr);
-    bar.prepend(label);
+    if (twoRows && !short) {
+      // the name's own layer spans the dashed parts too, so the pinned name can use them while scrolling
+      const full = document.createElement("div");
+      full.className = "full";
+      full.append(label);
+      bar.prepend(full);
+    } else bar.prepend(label);
     return bar;
   }
 
