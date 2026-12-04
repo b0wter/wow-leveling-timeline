@@ -121,8 +121,6 @@ nav a[aria-current] { color: var(--fg); text-decoration: none; }
   row-gap: 6px;  /* wider than the gap between bars in a lane, so lanes don't blur together */
   padding: 1.5rem 10rem 1.5rem 1.75rem;  /* top/bottom: repeated level numbers; left: half the level handle at 0; right: labels of short bars at 60 */
 }
-/* wide screens: wider levels so names fit (scrolls sideways there too); 44px leaves only the narrowest cores cut */
-@media (min-width: 900px) { .timeline { --u: 44px; } }
 .timeline .tick {
   grid-column: calc(var(--l) + 1); grid-row: 1 / -1; border-top: 0; border-left: 1px solid var(--grid);
   position: relative; counter-reset: l var(--l);
