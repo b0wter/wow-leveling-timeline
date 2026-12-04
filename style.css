@@ -151,6 +151,9 @@ nav a[aria-current] { color: var(--fg); text-decoration: none; }
 .timeline .bar.two { padding: 3px 6px; }
 .timeline .bar.two > .full { position: absolute; z-index: 1; top: 3px; left: calc(6px - var(--xl, 0) * var(--u)); right: calc(6px - var(--xr, 0) * var(--u)); }
 .timeline .bar.two > .full > span { display: inline-flex; align-items: baseline; max-width: 100%; position: sticky; left: 6px; white-space: nowrap; }
+/* narrow two-row bars: the label after the bar also gets two rows, name above range */
+.timeline .bar.short.two > span { flex-wrap: wrap; width: max-content; }
+.timeline .bar.short.two > span > small { flex-basis: 100%; margin-inline-start: 0; }
 .timeline .bar.two small.start, .timeline .bar.two small.end { position: absolute; bottom: 3px; top: auto; translate: none; margin: 0; }
 .timeline .bar.two small.start { left: 6px; }
 .timeline .bar.two small.end { right: 6px; }

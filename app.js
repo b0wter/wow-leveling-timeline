@@ -90,7 +90,7 @@ if (typeof document !== "undefined") {
   // twoRows (dungeons): name on top, starting at the left end of the dashed part; level numbers in the row below
   function makeBar(it, row, twoRows) {
     const bar = document.createElement("div");
-    bar.className = "bar" + FACTION_CLASS[it.faction] + (isShort(it) ? " short" : twoRows ? " two" : "");
+    bar.className = "bar" + FACTION_CLASS[it.faction] + (isShort(it) ? " short" : "") + (twoRows ? " two" : "");
     bar.dataset.id = it.id;
     bar.dataset.faction = it.faction;
     bar.dataset.max = it.max;
