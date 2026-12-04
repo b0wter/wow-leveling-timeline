@@ -82,9 +82,10 @@ if (typeof document !== "undefined") {
   const scroller = timeline.parentElement;
   const FACTION_CLASS = { Alliance: "", Horde: " h", Contested: " c" };
 
-  function makeBar(it, row) {
+  // twoRows (dungeons): name on top, starting at the left end of the dashed part; level numbers in the row below
+  function makeBar(it, row, twoRows) {
     const bar = document.createElement("div");
-    bar.className = "bar" + FACTION_CLASS[it.faction] + (it.max - it.min < SHORT ? " short" : "");
+    bar.className = "bar" + FACTION_CLASS[it.faction] + (it.max - it.min < SHORT ? " short" : twoRows ? " two" : "");
     bar.dataset.id = it.id;
     bar.dataset.faction = it.faction;
     bar.dataset.max = it.max;
@@ -108,7 +109,7 @@ if (typeof document !== "undefined") {
     sr.className = "sr";
     sr.textContent = (short ? "" : `, ${it.min}–${it.max}`) + `, ${it.faction}` + (it.continent ? `, ${it.continent}` : "");
     // short bars keep "name 59–60" outside the bar; others put the core's first and last level at its edges
-    if (!short) label.append(num(it.min, "start"));
+    if (!short) (twoRows ? bar : label).append(num(it.min, "start"));
     if (it.continent) {
       const ct = document.createElement("span");
       ct.className = "ct";
@@ -136,7 +137,7 @@ if (typeof document !== "undefined") {
   timeline.style.setProperty("--dl", d.count);
   const byLevel = (a, b) => a.min - b.min || a.max - b.max; // DOM order = reading order for screen readers
   timeline.append(heading("Zones"), ...[...ZONES].sort(byLevel).map((it) => makeBar(it, z.count + 1 - z.lane.get(it.id))));
-  timeline.append(heading("Dungeons"), ...[...DUNGEONS].sort(byLevel).map((it) => makeBar(it, z.count + 1 + d.lane.get(it.id))));
+  timeline.append(heading("Dungeons"), ...[...DUNGEONS].sort(byLevel).map((it) => makeBar(it, z.count + 1 + d.lane.get(it.id), true)));
 
   // "My level" line through the whole chart, with a tag on the axis
   const levelLine = document.createElement("div");

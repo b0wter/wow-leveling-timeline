@@ -116,7 +116,7 @@ nav a[aria-current] { color: var(--fg); text-decoration: none; }
   grid-template-columns: repeat(60, var(--u));   /* levels 0–60 */
   /* app.js sets --zl/--dl (zone and dungeon lane counts); every lane is one line tall */
   --axis: calc(var(--zl, 9) + 1);
-  grid-template-rows: repeat(var(--zl, 9), 1.75rem) 1.75rem repeat(var(--dl, 9), 1.75rem);
+  grid-template-rows: repeat(var(--zl, 9), 1.75rem) 1.75rem repeat(var(--dl, 9), 2.75rem);  /* dungeon lanes hold two rows */
   grid-auto-columns: 0;
   row-gap: 6px;  /* wider than the gap between bars in a lane, so lanes don't blur together */
   padding: 1.5rem 10rem 1.5rem 1.75rem;  /* top/bottom: repeated level numbers; left: half the level handle at 0; right: labels of short bars at 60 */
@@ -147,6 +147,16 @@ nav a[aria-current] { color: var(--fg); text-decoration: none; }
   writing-mode: horizontal-tb;
 }
 /* short bars: label starts just past the bar's end instead of crossing its border (bar width = levels × --u) */
+/* two-row bars (dungeons): name in the top row, running over the dashed parts too; numbers in the bottom row */
+.timeline .bar.two { padding: 3px 6px; }
+.timeline .bar.two > span {
+  margin-left: calc(-1 * var(--xl, 0) * var(--u));
+  max-width: calc(100% + (var(--xl, 0) + var(--xr, 0)) * var(--u));
+}
+.timeline .bar.two small.start, .timeline .bar.two small.end { position: absolute; bottom: 3px; top: auto; translate: none; margin: 0; }
+.timeline .bar.two small.start { left: 6px; }
+.timeline .bar.two small.end { right: 6px; }
+.timeline .bar.two[data-xl]::before, .timeline .bar.two[data-xr]::after { align-items: flex-end; padding-bottom: 3px; }
 .timeline .bar.short { text-indent: calc((var(--e) - var(--s)) * var(--u)); }
 /* label sticks to the scroller's left edge while its bar is on screen */
 .timeline .bar > span { display: inline-flex; align-items: baseline; max-width: 100%; position: sticky; left: 6px; text-indent: 0; white-space: nowrap; }
@@ -156,7 +166,7 @@ nav a[aria-current] { color: var(--fg); text-decoration: none; }
 /* core's first level before the name, last level pinned to the bar's right end; the name leaves room for it */
 .timeline .bar small.start { margin: 0 .35em 0 0; }
 .timeline .bar small.end { position: absolute; right: 6px; top: 50%; translate: 0 -50%; margin: 0; }
-.timeline .bar:not(.short) { padding-right: calc(6px + 2.2em); }  /* keeps the name, also while pinned during scrolling, clear of the end number */
+.timeline .bar:not(.short):not(.two) { padding-right: calc(6px + 2.2em); }  /* keeps the name, also while pinned during scrolling, clear of the end number */
 /* levels only some sources give: dashed extensions left (--xl levels) and right (--xr levels) of the core.
    The core drops its border on that side so both read as one bar. Colours follow the bar's faction/mark. */
 .timeline .bar[data-xl] { border-left-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; }
